@@ -4,7 +4,7 @@ set -euo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 common_dir="$(dirname "$repo_root")/mesh-common"
 common_url="https://github.com/baditaflorin/mesh-common.git"
-common_sha="f6019091ffeda708bb196705ee0b584684071060"
+common_sha="91e30bacd9fb596204594f6159708b6d80152afe"
 
 if [[ -e "$common_dir" ]]; then
   if ! git -C "$common_dir" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
