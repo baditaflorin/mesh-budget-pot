@@ -1,11 +1,33 @@
-import { useState } from "react";
-import { useSharedBudget } from "@baditaflorin/mesh-common";
+import { useEffect, useState } from "react";
+import { MeshNameInput, useNamedPeer, useSharedBudget } from "@baditaflorin/mesh-common";
 import type { MeshConfig, YRoom } from "@baditaflorin/mesh-common";
 
 type Props = { room: YRoom | null; config: MeshConfig };
 
+const CURRENCIES = ["$", "€", "£", "lei"] as const;
+
+export function money(amount: number, currency: string): string {
+  return currency === "lei" ? `${amount.toFixed(2)} lei` : `${currency}${amount.toFixed(2)}`;
+}
+
+/** One currency for the whole room: $ until somebody chooses another. */
+function useCurrency(room: YRoom | null) {
+  const [, redraw] = useState(0);
+  const settings = room?.doc.getMap<string>("budget-settings");
+  useEffect(() => {
+    const changed = () => redraw((n) => n + 1);
+    settings?.observe(changed);
+    return () => settings?.unobserve(changed);
+  }, [settings]);
+  const saved = settings?.get("currency");
+  const currency = CURRENCIES.find((sign) => sign === saved) ?? "$";
+  return [currency, (next: string) => settings?.set("currency", next)] as const;
+}
+
 export function Feature({ room, config }: Props) {
   const budget = useSharedBudget(room);
+  const [currency, setCurrency] = useCurrency(room);
+  const { name, setName, nameOf } = useNamedPeer(config, room);
   const mine = budget.contributions.find((entry) => entry.peerId === room?.peerId);
   const [amount, setAmount] = useState("");
   const contributionCount = budget.contributions.length;
@@ -18,7 +40,7 @@ export function Feature({ room, config }: Props) {
       </p>
       <section className="total" aria-labelledby="total-label">
         <span id="total-label">Shared total</span>
-        <strong>${budget.total.toFixed(2)}</strong>
+        <strong>{money(budget.total, currency)}</strong>
         <p aria-live="polite">
           {contributionCount} contribution{contributionCount === 1 ? "" : "s"}
         </p>
@@ -31,9 +53,19 @@ export function Feature({ room, config }: Props) {
           if (budget.setMine(value)) setAmount("");
         }}
       >
+        <MeshNameInput label="Your name" placeholder="Alex" value={name} onChange={setName} />
         <label htmlFor="contribution">Your contribution</label>
         <div className="amount-row">
-          <span aria-hidden="true">$</span>
+          <select
+            aria-label="Currency for the whole room"
+            value={currency}
+            onChange={(event) => setCurrency(event.target.value)}
+            disabled={!room}
+          >
+            {CURRENCIES.map((sign) => (
+              <option key={sign}>{sign}</option>
+            ))}
+          </select>
           <input
             id="contribution"
             inputMode="decimal"
@@ -52,7 +84,7 @@ export function Feature({ room, config }: Props) {
       </form>
       {mine && (
         <p className="mine" aria-live="polite">
-          You added ${mine.amount.toFixed(2)}.
+          You added {money(mine.amount, currency)}.
         </p>
       )}
       <section className="contributors" aria-labelledby="contributors-title">
@@ -61,8 +93,11 @@ export function Feature({ room, config }: Props) {
           <ul>
             {budget.contributions.map((entry) => (
               <li key={entry.peerId}>
-                <span>{entry.peerId === room?.peerId ? "You" : "A peer"}</span>
-                <strong>${entry.amount.toFixed(2)}</strong>
+                <span>
+                  {nameOf(entry.peerId) ?? "No name yet"}
+                  {entry === mine ? " (you)" : ""}
+                </span>
+                <strong>{money(entry.amount, currency)}</strong>
               </li>
             ))}
           </ul>
@@ -79,7 +114,11 @@ export function Feature({ room, config }: Props) {
         Clear shared pot
       </button>
       <p className="feature-status">
-        {room ? `Connected · ${room.peerCount} peer(s)` : "Connecting…"}
+        {!room
+          ? "Connecting…"
+          : room.peerCount === 0
+            ? "Connected · only this phone is in the room"
+            : `Connected · ${room.peerCount + 1} phones in the room`}
       </p>
     </main>
   );

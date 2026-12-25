@@ -26,6 +26,8 @@
 
 A **rootless-computing** peer-to-peer browser app. No backend of its own beyond the self-hosted WebRTC stack listed below. State lives in a Yjs mesh shared by everyone in the same room.
 
+Type your name, choose the currency for the room ($, €, £ or lei; the numbers stay the same, only the sign changes) and save one amount. Every phone shows the total and who put in how much.
+
 Read the principles → **https://baditaflorin.github.io/rootless-computing/principles.html**
 
 ## Quickstart
