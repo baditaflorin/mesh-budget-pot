@@ -891,9 +891,9 @@ Generated from the dispatch switch in `go_fleet_runner/main.go`; `fleet-runner -
 
 <!-- BEGIN GENERATED:verbs repo=go_fleet_runner -->
 
-_142 verbs, generated from the dispatch switch in `go_fleet_runner/main.go`; do not edit by hand._
+_144 verbs, generated from the dispatch switch in `go_fleet_runner/main.go`; do not edit by hand._
 
-`ai-context`, `allocate-port`, `astedit`, `astgrep`, `audit`, `audit-callers`, `audit-graph`, `audit-log`, `batch`, `branch`, `broker-canary`, `build-test`, `builder-pool`, `bump-version`, `canary-inventory`, `capacity`, `capacity-report`, `cert`, `change-receipts`, `changelog`, `ci`, `classify`, `clone-missing`, `compose-heal`, `compose-image-heal`, `compose-port-prep`, `compose-ports-strip`, `compose-roll`, `compute-attribution`, `converge`, `coolify`, `ctx`, `cve-history`, `cve-root-cause`, `dep-cve`, `dep-cve-merge`, `depgraph`, `deploy`, `deploy-all`, `deploy-authorized`, `deploy-debt`, `deploy-journal`, `deploy-pool`, `deploy-recover`, `deps`, `diagram`, `digest`, `disk-report`, `dns-heal`, `doctor`, `drift`, `e2e`, `exec`, `explain`, `export-collection`, `fleetfetch-migrate`, `forecast`, `gateway-health`, `git-traffic`, `github-budget`, `graph-context`, `graph-nodes`, `grep`, `health`, `horizon`, `hosts`, `hosts-sync`, `image-gc`, `inject`, `install-fleet-access-log-conf`, `install-verify-cache-conf`, `intent`, `investigate-url`, `job`, `key`, `loadtest`, `lock`, `mcp`, `mirror-clone`, `mirror-fetch`, `new-service`, `next`, `nginx-drift-audit`, `nginx-render`, `notify`, `overrides`, `pages-audit`, `placement-check`, `placement-plan`, `playbook`, `pool-balance`, `pool-guardian`, `pool-map`, `pool-metrics-targets`, `pool-plan`, `pool-proxy-plan`, `pool-shift`, `pool-status`, `port-heal`, `prs`, `publish-image`, `push`, `pyroscope`, `real-data-loops`, `release`, `remediate`, `render-compose`, `replay`, `rollback`, `rollout`, `scaffold-compose`, `scaffold-service-yaml`, `scanopy`, `scanopy-audit`, `scanopy-mcp`, `sed`, `select`, `self-update`, `session-summary`, `shape`, `smoke`, `spiffe-audit`, `spiffe-entries`, `split`, `stage`, `stage-batch`, `stash`, `state`, `stats`, `sweep-rollback`, `sync-deps`, `template`, `tokens`, `trl-review`, `update-dep`, `verify-image`, `who`, `whois`, `why`, `woodpecker`, `worktree-audit`, `worktree-prune`
+`ai-context`, `allocate-port`, `astedit`, `astgrep`, `audit`, `audit-callers`, `audit-graph`, `audit-log`, `batch`, `branch`, `broker-canary`, `build-test`, `builder-pool`, `bump-version`, `canary-inventory`, `capacity`, `capacity-report`, `cert`, `change-receipts`, `changelog`, `ci`, `classify`, `clone-missing`, `compose-heal`, `compose-image-heal`, `compose-port-prep`, `compose-ports-strip`, `compose-roll`, `compute-attribution`, `converge`, `coolify`, `ctx`, `cve-history`, `cve-root-cause`, `dep-cve`, `dep-cve-merge`, `depgraph`, `deploy`, `deploy-all`, `deploy-authorized`, `deploy-debt`, `deploy-journal`, `deploy-pool`, `deploy-recover`, `deps`, `diagram`, `digest`, `disk-report`, `dns-heal`, `doctor`, `drift`, `e2e`, `exec`, `explain`, `export-collection`, `fleetfetch-migrate`, `forecast`, `gateway-health`, `git-traffic`, `github-budget`, `graph-context`, `graph-nodes`, `grep`, `health`, `horizon`, `hosts`, `hosts-sync`, `image-gc`, `inject`, `install-fleet-access-log-conf`, `install-gw-jwt-skip-conf`, `install-verify-cache-conf`, `intent`, `investigate-url`, `job`, `key`, `limits`, `loadtest`, `lock`, `mcp`, `mirror-clone`, `mirror-fetch`, `new-service`, `next`, `nginx-drift-audit`, `nginx-render`, `notify`, `overrides`, `pages-audit`, `placement-check`, `placement-plan`, `playbook`, `pool-balance`, `pool-guardian`, `pool-map`, `pool-metrics-targets`, `pool-plan`, `pool-proxy-plan`, `pool-shift`, `pool-status`, `port-heal`, `prs`, `publish-image`, `push`, `pyroscope`, `real-data-loops`, `release`, `remediate`, `render-compose`, `replay`, `rollback`, `rollout`, `scaffold-compose`, `scaffold-service-yaml`, `scanopy`, `scanopy-audit`, `scanopy-mcp`, `sed`, `select`, `self-update`, `session-summary`, `shape`, `smoke`, `spiffe-audit`, `spiffe-entries`, `split`, `stage`, `stage-batch`, `stash`, `state`, `stats`, `sweep-rollback`, `sync-deps`, `template`, `tokens`, `trl-review`, `update-dep`, `verify-image`, `who`, `whois`, `why`, `woodpecker`, `worktree-audit`, `worktree-prune`
 
 <!-- END GENERATED:verbs -->
 
@@ -1088,6 +1088,23 @@ Operational topology, env-var names and rotation procedures are in **private**
 `fleet-state/OPS.md`; credential values live in `go-fleet-secrets` or
 protected host files, never in OPS.md — never commit SSH targets, IPs, or
 tokens to service repos.
+
+## Designing a page a person looks at — keep it calm
+
+Before you build, change or review any page, read
+[`docs/calm-design.md`](https://github.com/baditaflorin/services-registry/blob/main/docs/calm-design.md)
+in `services-registry`, and use the `apple-design` skill when it is installed.
+In short:
+
+- Say the state first, in one sentence: does the person have to do something?
+- Show one thing to do at a time; everything that can wait is behind one closed
+  line ("Show the rest").
+- Never mix what needs an answer with what is only to read. Each kind keeps one
+  mark (icon, colour and words) on every screen.
+- Filters are closed and live inside the list they filter.
+- An empty state says so and shows nothing else.
+- Look at the page with real amounts of data, empty, light, dark and narrow
+  before you call it done.
 
 ## Session continuity — handing off to a fresh agent
 
